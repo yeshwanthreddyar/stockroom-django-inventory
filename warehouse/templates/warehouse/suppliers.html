@@ -1,0 +1,6 @@
+{% extends 'warehouse/base.html' %}{% block title %}Suppliers{% endblock %}
+{% block content %}{% include 'warehouse/pagehead.html' with section='Sourcing' title='Suppliers' description='Keep purchasing contacts and product links together.' cta='warehouse:supplier_new' cta_label='New supplier' %}
+<section class="panel">
+{% if rows %}<div class="table-scroll" tabindex="0" aria-label="Suppliers table"><table><thead><tr><th scope="col">Supplier</th><th scope="col">Email</th><th scope="col">Phone</th><th scope="col">Products</th><th scope="col">Actions</th></tr></thead><tbody>
+{% for row in rows %}<tr><td><strong>{{ row.name }}</strong>{% if row.notes %}<small>{{ row.notes|truncatechars:85 }}</small>{% endif %}</td><td>{{ row.email|default:"Not set" }}</td><td>{{ row.phone|default:"Not set" }}</td><td><span class="pill">{{ row.product_count }}</span></td><td><a href="{% url 'warehouse:supplier_edit' row.pk %}" aria-label="Edit {{ row.name }}">Edit</a></td></tr>{% endfor %}</tbody></table></div>{% include 'warehouse/pager.html' %}
+{% else %}{% include 'warehouse/empty.html' with headline='No suppliers yet' detail='Add a supplier before adding a product to the catalog.' %}{% endif %}</section>{% endblock %}

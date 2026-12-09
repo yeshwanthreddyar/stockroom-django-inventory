@@ -1,0 +1,8 @@
+{% extends 'warehouse/base.html' %}{% block title %}{{ product.name }} stock{% endblock %}
+{% block content %}
+<div class="pagehead"><div><a href="{% url 'warehouse:products' %}">← Inventory</a><h1>{{ product.name }}</h1><p>{{ product.sku }} · {{ product.supplier }} · {{ product.stock }} units on hand</p></div><span class="pill {% if product.stock <= product.reorder_level %}warn{% endif %}">Reorder level: {{ product.reorder_level }}</span></div>
+<div class="split record-split">
+<section class="panel"><h2>Record a change</h2><p class="muted">Use a positive number to add units, or a negative number to remove them.</p><form method="post">{% csrf_token %}{% include 'warehouse/fields.html' %}<button class="btn" type="submit">Update stock</button></form></section>
+<section class="panel"><div class="panelhead"><div><span class="kicker">Audit trail</span><h2>Stock movements</h2></div></div>
+{% for row in movements %}<div class="list-row"><div><strong>{{ row.reason }}</strong><small>{{ row.created_at|date:"d M Y, H:i" }} · {{ row.stock_after }} on hand afterward</small>{% if row.invoice_id %}<a href="{% url 'warehouse:invoice' row.invoice_id %}">{{ row.invoice.number }} →</a>{% endif %}</div><span class="pill {% if row.delta < 0 %}warn{% endif %}">{% if row.delta > 0 %}+{% endif %}{{ row.delta }}</span></div>
+{% empty %}{% include 'warehouse/empty.html' with headline='No movements yet' detail='Adjust stock or sell this item to create an audit entry.' %}{% endfor %}</section></div>{% endblock %}

@@ -1,0 +1,10 @@
+{% extends 'warehouse/base.html' %}{% block title %}Create invoice{% endblock %}
+{% block content %}{% include 'warehouse/pagehead.html' with section='Billing' title='Create invoice' description='Enter customer details and choose up to eight in-stock products.' %}
+<section class="panel"><form method="post" data-invoice-form>{% csrf_token %}
+<div class="customer-fields">{% include 'warehouse/fields.html' %}</div>
+<div class="panelhead"><div><span class="kicker">Items</span><h2>Invoice lines</h2></div><button class="ghost compact" type="button" data-add-line hidden>+ Add line</button></div>
+{{ lines.management_form }} {{ lines.non_form_errors }}
+<div data-lines>{% for subform in lines %}{% include 'warehouse/invoice_line.html' %}{% endfor %}</div>
+<template data-line-template>{% include 'warehouse/invoice_line.html' with subform=lines.empty_form %}</template>
+<div class="note"><strong>Stock is checked when you issue the invoice.</strong><br>Prices come from the inventory catalog. Issuing an invoice does not take payment.</div>
+<div class="form-actions"><button class="btn" type="submit">Issue invoice <span aria-hidden="true">↗</span></button><a class="ghost" href="{% url 'warehouse:invoices' %}">Cancel</a></div></form></section>{% endblock %}

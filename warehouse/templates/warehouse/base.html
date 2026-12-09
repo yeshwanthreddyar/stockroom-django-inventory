@@ -1,0 +1,32 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light">
+<title>{% block title %}Stockroom{% endblock %} · Inventory & Billing</title>
+<link rel="stylesheet" href="{% static 'warehouse/main.css' %}">
+<script defer src="{% static 'warehouse/main.js' %}"></script>
+</head>
+<body><a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="limit top-inner">
+<a class="logo" href="{% url 'warehouse:dashboard' %}"><span class="logo-mark" aria-hidden="true">⬡</span> Stockroom<span class="logo-dot">.</span></a>
+{% if user.is_staff %}
+<nav class="nav" aria-label="Workspace navigation">
+<a href="{% url 'warehouse:dashboard' %}" {% if request.resolver_match.url_name == 'dashboard' %}aria-current="page"{% endif %}>Overview</a>
+<a href="{% url 'warehouse:products' %}" {% if request.resolver_match.url_name == 'products' %}aria-current="page"{% endif %}>Inventory</a>
+<a href="{% url 'warehouse:suppliers' %}" {% if request.resolver_match.url_name == 'suppliers' %}aria-current="page"{% endif %}>Suppliers</a>
+<a href="{% url 'warehouse:invoices' %}" {% if request.resolver_match.url_name == 'invoices' %}aria-current="page"{% endif %}>Invoices</a>
+<a href="{% url 'warehouse:reports' %}" {% if request.resolver_match.url_name == 'reports' %}aria-current="page"{% endif %}>Reports</a>
+</nav>
+{% endif %}
+{% if user.is_authenticated %}
+<form class="account" action="{% url 'logout' %}" method="post">{% csrf_token %}<span title="{{ user.username }}">{{ user.username|truncatechars:18 }}</span><button class="ghost compact" type="submit">Sign out</button></form>
+{% else %}<div class="account"><a class="ghost compact" href="{% url 'login' %}">Sign in</a><a class="btn compact" href="{% url 'warehouse:register' %}">Register</a></div>{% endif %}
+</div></header>
+<main class="limit page" id="main">
+{% if messages %}<div class="messages" role="status">{% for message in messages %}<div class="notice">{{ message }}</div>{% endfor %}</div>{% endif %}
+{% block content %}{% endblock %}
+</main>
+<footer class="limit footer"><div><strong>Stockroom.</strong> Inventory &amp; billing</div><span>Local demo · Prices in INR</span></footer>
+</body></html>

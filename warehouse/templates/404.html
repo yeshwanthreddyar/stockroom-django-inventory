@@ -1,0 +1,2 @@
+{% extends 'warehouse/base.html' %}{% block title %}Not found{% endblock %}
+{% block content %}<section class="panel form-panel error-card"><span class="kicker">Error 404</span><h1>Page not found.</h1><p>The page may have moved or the record may not exist.</p><a class="btn" href="{% url 'warehouse:dashboard' %}">Back to Stockroom</a></section>{% endblock %}

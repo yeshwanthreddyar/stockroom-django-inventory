@@ -1,0 +1,18 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Overview{% endblock %}
+{% block content %}
+{% include 'warehouse/art.html' with hero_title='Run a sharper stockroom.' hero_subtitle='Spot gaps before you run out. Create invoices and track every movement from one workspace.' hero_action=True %}
+<div class="metrics" aria-label="Inventory and sales totals">
+<div class="metric"><span class="pill"><span aria-hidden="true">▧</span> Catalog</span><strong>{{ products_count }}</strong><p>Active products</p></div>
+<div class="metric"><span class="pill"><span aria-hidden="true">▤</span> In stock</span><strong>{{ units }}</strong><p>Units on hand</p></div>
+<a class="metric metric-link" href="{% url 'warehouse:products' %}?low=1"><span class="pill warn"><span aria-hidden="true">!</span> Restock</span><strong>{{ low_count }}</strong><p>At or below reorder level ↗</p></a>
+<div class="metric"><span class="pill"><span aria-hidden="true">₹</span> Sales</span><strong>₹{{ revenue|floatformat:"2g" }}</strong><p>Invoiced in last 30 days</p></div>
+</div>
+<div class="split overview-split">
+<section class="panel"><div class="panelhead"><div><span class="kicker">Needs attention</span><h2>Restock queue</h2></div><a href="{% url 'warehouse:products' %}?low=1">View low stock →</a></div>
+{% for row in low %}<div class="list-row"><div><a class="row-name" href="{% url 'warehouse:stock' row.pk %}">{{ row.name }}</a><small>{{ row.sku }} · {{ row.supplier }}</small></div><span class="pill warn">{{ row.stock }} left · {{ row.reorder_level }} min</span></div>
+{% empty %}{% include 'warehouse/empty.html' with headline='No restock alerts' detail='Active products appear here when stock reaches their reorder level.' %}{% endfor %}</section>
+<section class="panel"><div class="panelhead"><div><span class="kicker">Billing</span><h2>Recent invoices</h2></div><a href="{% url 'warehouse:invoices' %}">All invoices →</a></div>
+{% for row in recent %}<div class="list-row"><div><a class="row-name" href="{% url 'warehouse:invoice' row.pk %}">{{ row.number }}</a><small>{{ row.customer }} · {{ row.created_at|date:"d M Y" }}</small></div><strong>₹{{ row.total|floatformat:"2g" }}</strong></div>
+{% empty %}{% include 'warehouse/empty.html' with headline='No invoices yet' detail='Create your first invoice to begin tracking sales and stock movements.' %}{% endfor %}</section>
+</div>{% endblock %}

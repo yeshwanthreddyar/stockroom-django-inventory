@@ -1,0 +1,2 @@
+{% extends 'warehouse/base.html' %}{% block title %}Access denied{% endblock %}
+{% block content %}<section class="panel form-panel error-card"><span class="kicker">Error 403</span><h1>Access denied.</h1><p>This action was blocked. If you were submitting a form, reopen it from Stockroom and try again.</p><a class="btn" href="{% url 'warehouse:dashboard' %}">Back to Stockroom</a></section>{% endblock %}

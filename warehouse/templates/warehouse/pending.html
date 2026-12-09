@@ -1,0 +1,4 @@
+{% extends 'warehouse/base.html' %}{% block title %}Access pending{% endblock %}
+{% block content %}<div class="split auth-layout">{% include 'warehouse/art.html' with hero_title='Your request is in.' hero_subtitle='Stockroom access is limited to approved staff accounts.' %}
+<section class="panel auth-panel"><span class="kicker">Awaiting approval</span><h1>Access pending.</h1><p>Your account is ready. Ask the administrator to enable staff access for <strong>{{ user.username }}</strong>, then return to the workspace.</p><a class="btn" href="{% url 'warehouse:dashboard' %}">Check access</a></section>
+</div>{% endblock %}

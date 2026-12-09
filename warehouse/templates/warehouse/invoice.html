@@ -1,0 +1,6 @@
+{% extends 'warehouse/base.html' %}{% block title %}{{ invoice.number }}{% endblock %}
+{% block content %}<div class="pagehead"><div><a href="{% url 'warehouse:invoices' %}">← Invoices</a><h1>{{ invoice.number }}</h1><p>Issued {{ invoice.created_at|date:"d M Y · H:i" }}</p></div><a class="btn" href="{% url 'warehouse:invoice_download' invoice.pk %}">Download PDF ↓</a></div>
+<section class="panel"><div class="panelhead"><div><span class="kicker">Billed to</span><h2>{{ invoice.customer }}</h2>{% if invoice.email %}<p>{{ invoice.email }}</p>{% endif %}</div><span class="pill">Issued</span></div>
+<div class="table-scroll" tabindex="0" aria-label="Invoice lines"><table><thead><tr><th scope="col">Product</th><th scope="col">Quantity</th><th scope="col">Unit price</th><th scope="col">Amount</th></tr></thead>
+<tbody>{% for row in invoice.lines.all %}<tr><td><strong>{{ row.product_name }}</strong><small>{{ row.sku }}</small></td><td>{{ row.quantity }}</td><td>₹{{ row.unit_price|floatformat:"2g" }}</td><td>₹{{ row.total|floatformat:"2g" }}</td></tr>{% endfor %}</tbody>
+<tfoot><tr><th scope="row" colspan="3">Total (INR)</th><td><strong>₹{{ invoice.total|floatformat:"2g" }}</strong></td></tr></tfoot></table></div></section>{% endblock %}

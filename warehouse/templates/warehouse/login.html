@@ -1,0 +1,9 @@
+{% extends 'warehouse/base.html' %}
+{% block title %}Sign in{% endblock %}
+{% block content %}<div class="split auth-layout">
+{% include 'warehouse/art.html' with hero_title='Everything in its place.' hero_subtitle='Track stock, issue invoices, and see what is moving from one workspace.' %}
+<section class="panel auth-panel"><span class="kicker">Staff workspace</span><h1>Welcome back.</h1><p class="muted">Sign in to manage the stockroom.</p>
+<form method="post">{% csrf_token %}{% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+{% include 'warehouse/fields.html' %}<button class="btn full" type="submit">Sign in <span aria-hidden="true">↗</span></button></form>
+<p class="muted">New to Stockroom? <a href="{% url 'warehouse:register' %}">Request access</a></p>
+</section></div>{% endblock %}
